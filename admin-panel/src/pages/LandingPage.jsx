@@ -222,7 +222,7 @@ const LandingPage = () => {
           <a href="#top" className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-200 bg-cyan-50/70 shadow-2xs">
               <img
-                src="/images/Logo.png"
+                src="/biosync-logo.svg"
                 alt="BioSync AI"
                 className="h-5 w-5 object-contain"
               />
@@ -954,7 +954,7 @@ const LandingPage = () => {
               <div className="flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-200 bg-white">
                   <img
-                    src="/images/Logo.png"
+                    src="/biosync-logo.svg"
                     alt="BioSync AI"
                     className="h-5 w-5 object-contain"
                   />

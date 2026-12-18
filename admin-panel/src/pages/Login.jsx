@@ -54,7 +54,7 @@ const Login = () => {
         <div className="relative z-10 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-200 bg-white shadow-xs">
-              <img src="/images/Logo.png" alt="BioSync AI" className="h-6 w-6 object-contain" />
+              <img src="/biosync-logo.svg" alt="BioSync AI" className="h-6 w-6 object-contain" />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -173,7 +173,7 @@ const Login = () => {
         {/* Mobile Brand Header */}
         <div className="mb-8 mt-10 flex items-center gap-3 lg:hidden">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-200 bg-cyan-50/60 shadow-2xs">
-            <img src="/images/Logo.png" alt="BioSync AI" className="h-6 w-6 object-contain" />
+            <img src="/biosync-logo.svg" alt="BioSync AI" className="h-6 w-6 object-contain" />
           </div>
           <div>
             <p className="text-[17px] font-extrabold tracking-tight text-slate-950">

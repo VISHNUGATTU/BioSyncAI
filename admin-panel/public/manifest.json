@@ -1,12 +1,12 @@
 {
   "name": "BioSync AI - Clinical Surveillance & KDS Workstation",
-  "short_name": "BioSync Admin",
-  "description": "Multi-Tenant Cloud Kitchen KDS, Doctor Surveillance Portal & Central Phlebotomy Dispatch",
+  "short_name": "BioSync AI",
+  "description": "Predictive Metabolic Digital Twin, Health-Guarded Food Commerce Barrier & Clinical Command Console",
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "categories": ["medical", "health", "productivity"],
   "icons": [
     {
@@ -14,7 +14,12 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
+    },
+    {
+      "src": "/biosync-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
-
