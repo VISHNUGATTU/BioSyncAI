@@ -1,70 +1,41 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-const getSystemTheme = () => {
-  if (typeof window === 'undefined') {
-    return 'light';
-  }
-
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light';
-};
-
-const applyTheme = (theme) => {
+const applyLightTheme = () => {
   if (typeof document === 'undefined') {
     return;
   }
-
-  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.setAttribute('data-theme', 'light');
+  document.documentElement.classList.remove('dark');
 };
 
 const useThemeStore = create(
   persist(
-    (set, get) => ({
-      theme: 'system',
+    (set) => ({
+      theme: 'light',
       activeTheme: 'light',
 
-      setTheme: (newTheme) => {
-        const active =
-          newTheme === 'system'
-            ? getSystemTheme()
-            : newTheme;
-
-        applyTheme(active);
-
+      setTheme: () => {
+        applyLightTheme();
         set({
-          theme: newTheme,
-          activeTheme: active,
+          theme: 'light',
+          activeTheme: 'light',
         });
       },
 
       initTheme: () => {
-        const { theme } = get();
-
-        const active =
-          theme === 'system'
-            ? getSystemTheme()
-            : theme;
-
-        applyTheme(active);
-
+        applyLightTheme();
         set({
-          activeTheme: active,
+          theme: 'light',
+          activeTheme: 'light',
         });
       },
 
       syncSystemTheme: () => {
-        if (get().theme !== 'system') {
-          return;
-        }
-
-        const active = getSystemTheme();
-
-        applyTheme(active);
-
+        applyLightTheme();
         set({
-          activeTheme: active,
+          theme: 'light',
+          activeTheme: 'light',
         });
       },
     }),
