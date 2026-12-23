@@ -1,9 +1,11 @@
 import os
 import json
+import time
+from datetime import datetime, timezone
 from typing import List, Optional, Dict, Any
 from fastapi import FastAPI, File, UploadFile, HTTPException, Body, Form
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 import numpy as np
 import uvicorn
@@ -32,6 +34,8 @@ app = FastAPI(
     version="2.0.0"
 )
 
+SERVICE_START_TIME = time.monotonic()
+
 allowed_origins = os.getenv("CORS_ORIGINS", "*").split(",")
 
 app.add_middleware(
@@ -53,6 +57,8 @@ def root():
         "endpoints": {
             "docs": "/docs",
             "health": "/health",
+            "ping": "/ping",
+            "cron": "/cron",
             "omniTwinSimulate": "/api/v1/omni-twin/simulate",
             "cgmStream": "/api/v1/omni-twin/cgm-stream",
             "pharmacodynamics": "/api/v1/omni-twin/pharmacodynamics",
@@ -102,6 +108,34 @@ def health_check():
             "smartKitchenHardware": True
         }
     }
+
+
+@app.get("/ping")
+@app.get("/cron")
+def cron_keep_alive():
+    """
+    Ultra-lightweight keep-alive endpoint for external cron jobs (e.g. cron-job.org, UptimeRobot)
+    to prevent Render free-tier spin-down. Zero model or database overhead.
+    """
+    return JSONResponse(
+        status_code=200,
+        content={
+            "status": "ok",
+            "service": "BioSync AI Engine",
+            "uptimeSeconds": int(time.monotonic() - SERVICE_START_TIME),
+            "timestamp": datetime.now(timezone.utc).isoformat()
+        },
+        headers={"Cache-Control": "no-store"}
+    )
+
+
+@app.head("/ping", include_in_schema=False)
+@app.head("/cron", include_in_schema=False)
+@app.head("/health", include_in_schema=False)
+@app.head("/", include_in_schema=False)
+def keep_alive_head():
+    """Lightweight HEAD probe handler for uptime monitors and cron jobs."""
+    return Response(status_code=200, headers={"Cache-Control": "no-store"})
 
 
 @app.get("/favicon.ico", include_in_schema=False)
